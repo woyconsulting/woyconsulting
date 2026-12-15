@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./recreation.css";
 import { Nav } from "@/components/Nav";
@@ -82,7 +83,7 @@ export default async function RootLayout({
         <CookieConsent />
 
         <StructuredData id="site-structured-data" nodes={siteEntityGraph()} />
-
+        <Analytics />
       </body>
     </html>
   );
