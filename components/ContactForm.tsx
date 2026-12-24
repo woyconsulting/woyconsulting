@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { TurnstileCheck } from "./TurnstileCheck";
+import { trackMetaLead } from "./MetaPixel";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "@phosphor-icons/react";
 import { site } from "@/lib/content";
@@ -88,6 +89,7 @@ export function ContactForm({ turnstileSiteKey, nonce }: { turnstileSiteKey?: st
       }
       setErrors({});
       setComplete(true);
+      try { trackMetaLead(); } catch { /* Measurement must not affect a successful enquiry. */ }
     } catch (failure) {
       if (!controller.signal.aborted || submission.current === controller) {
         setError(failure instanceof ContactSubmissionError ? failure.message : "We could not confirm receipt. Your details are still here; check your connection before trying again.");
