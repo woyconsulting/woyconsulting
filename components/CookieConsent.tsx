@@ -32,12 +32,13 @@ export function CookiePreferencesButton({ className = "" }: { className?: string
   );
 }
 
-/** No analytics or marketing code is loaded. The only optional storage is theme memory. */
+/** Theme memory and marketing consent are separate choices. */
 export function CookieConsent() {
   // Render the first-visit choice with the page instead of waiting for hydration.
   // The boot script hides it before paint when a valid choice already exists.
   const [visible, setVisible] = useState(true);
   const [preferences, setPreferences] = useState(false);
+  const [marketing, setMarketing] = useState(false);
   const [reopened, setReopened] = useState(false);
   const [bannerHeight, setBannerHeight] = useState(0);
   const [notice, setNotice] = useState("");
@@ -56,6 +57,7 @@ export function CookieConsent() {
       pendingTrigger?.removeAttribute(TRIGGER_ATTRIBUTE);
       document.documentElement.removeAttribute("data-cookie-choice");
       setPreferences(readCookiePreferences()?.preferences ?? false);
+      setMarketing(readCookiePreferences()?.marketing ?? false);
       setReopened(true);
       setVisible(true);
     };
@@ -67,6 +69,7 @@ export function CookieConsent() {
       }
       const saved = readCookiePreferences();
       setPreferences(saved?.preferences ?? false);
+      setMarketing(saved?.marketing ?? false);
       setVisible(saved === null);
     });
     const sync = (event: StorageEvent) => {
@@ -74,6 +77,7 @@ export function CookieConsent() {
       const current = readCookiePreferences();
       if (!current) document.documentElement.removeAttribute("data-cookie-choice");
       setPreferences(current?.preferences ?? false);
+      setMarketing(current?.marketing ?? false);
       setVisible(current === null);
     };
     window.addEventListener(OPEN_EVENT, open);
@@ -121,10 +125,11 @@ export function CookieConsent() {
     returnFocus.current = null;
   }
 
-  function save(allowPreferences: boolean) {
+  function save(allowPreferences: boolean, allowMarketing: boolean) {
     const choice: CookiePreferences = {
-      version: 1,
+      version: 2,
       preferences: allowPreferences,
+      marketing: allowMarketing,
       updatedAt: new Date().toISOString(),
     };
     try {
@@ -135,7 +140,7 @@ export function CookieConsent() {
       } else {
         localStorage.removeItem("woy-theme");
       }
-      setNotice(allowPreferences ? "Preferences saved. Theme memory is on." : "Preferences saved. Only essential storage is enabled.");
+      setNotice("Preferences saved.");
     } catch {
       // A partial write must not leave a new consent record behind. Storage may
       // itself be unavailable, so attempt each removal independently.
@@ -171,7 +176,7 @@ export function CookieConsent() {
                 </h2>
                 <p className="mt-2 max-w-[76ch] text-sm leading-relaxed text-ink2">
                   We use essential storage to remember this choice and protect the contact form.
-                  There are no analytics or advertising cookies. You can choose whether we remember your theme on this device.{" "}
+                  You can choose theme memory and whether to allow Meta Pixel for ad measurement. With permission, Meta receives page views, successful enquiry events, and browser and URL data.{" "}
                   <Link href="/privacy-policy#cookies" className="font-medium text-ink underline decoration-line2 underline-offset-4 hover:decoration-ink">
                     Read our privacy policy
                   </Link>.
@@ -185,18 +190,19 @@ export function CookieConsent() {
                   />
                   Remember my light or dark theme
                 </label>
+                <label className="mt-3 flex w-fit cursor-pointer items-center gap-3 text-sm text-ink"><input type="checkbox" checked={marketing} onChange={(event) => setMarketing(event.target.checked)} className="h-5 w-5 shrink-0 cursor-pointer accent-[var(--c-action)]" />Allow Meta Pixel for ad measurement</label>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:min-w-[340px]">
                 <button
                   type="button"
-                  onClick={() => save(false)}
+                  onClick={() => save(false, false)}
                   className="min-h-11 cursor-pointer rounded-[2px] border border-control px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-sunken active:bg-sunken"
                 >
                   Essential only
                 </button>
                 <button
                   type="button"
-                  onClick={() => save(preferences)}
+                  onClick={() => save(preferences, marketing)}
                   className="min-h-11 cursor-pointer rounded-[2px] border border-control px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-sunken active:bg-sunken"
                 >
                   Save preferences
