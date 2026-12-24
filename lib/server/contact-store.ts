@@ -53,8 +53,10 @@ return 1`;
 type RedisConfig = { url: URL; token: string };
 function redisConfiguration(): RedisConfig | null {
   try {
-    const url = new URL(process.env.UPSTASH_REDIS_REST_URL || "");
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+    const restoredUrl = process.env.WOY_CONTACT_KV_REST_API_URL;
+    const restoredToken = process.env.WOY_CONTACT_KV_REST_API_TOKEN;
+    const url = new URL(restoredUrl || process.env.UPSTASH_REDIS_REST_URL || "");
+    const token = (restoredUrl ? restoredToken : process.env.UPSTASH_REDIS_REST_TOKEN)?.trim();
     if (!token || url.protocol !== "https:" || !url.hostname.endsWith(".upstash.io") ||
         url.username || url.password || url.port || url.pathname !== "/" || url.search || url.hash) return null;
     return { url, token };
