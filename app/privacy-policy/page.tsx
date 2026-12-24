@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Privacy policy",
-  "How WOY Consulting handles contact enquiries, essential cookies and optional theme preferences, and how to contact us about your information.",
+  "How WOY Consulting handles contact enquiries, cookies, optional marketing measurement and privacy choices.",
   "/privacy-policy",
 );
 
