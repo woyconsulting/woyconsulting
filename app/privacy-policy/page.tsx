@@ -69,7 +69,7 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          We do not use this website for advertising tracking or audience analytics. Security services may process technical information as described above.
+          If you opt in to marketing, the Meta Pixel sends page views and successful contact-form submission events to Meta for advertising measurement. Meta may also receive page URLs, browser and device information, and cookie identifiers, and may use this information for advertising under its privacy policy. Security services may process technical information as described above.
           It uses the following cookies and browser storage:
         </p>
         <ul>
@@ -85,11 +85,12 @@ const sections: LegalSection[] = [
             <strong className="font-medium text-ink">Optional theme memory:</strong> if you allow it, <code>woy-theme</code> remembers your light or dark theme
             until you turn this preference off or clear browser data. Without it, you can still switch themes during your visit.
           </li>
+        
         </ul>
         <p>
           Optional storage is off unless you choose it. You can change your choice at any time using{" "}
           <CookiePreferencesButton className="font-medium text-ink underline underline-offset-4 hover:text-red" />
-          {" "}in the footer. Choosing essential storage only removes the saved theme.
+          {" "}in the footer. Choosing essential storage only turns off marketing and removes the saved theme. With marketing enabled, Meta Pixel may use cookies such as _fbp and _fbc. See the Meta Privacy Policy at https://www.facebook.com/privacy/policy/.
           Your browser also lets you delete cookies and local storage.
         </p>
       </>
