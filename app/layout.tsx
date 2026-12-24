@@ -5,6 +5,7 @@ import "./recreation.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
+import { MetaPixel } from "@/components/MetaPixel";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { BrandArtworkFilters } from "@/components/BrandArtworkFilters";
 import { site } from "@/lib/content";
@@ -44,7 +45,7 @@ const bootScript = `
   d.setAttribute('data-js','');
   try{
     var c=JSON.parse(localStorage.getItem('woy-cookie-preferences')||'null');
-    var valid=c&&c.version===1&&typeof c.updatedAt==='string'&&typeof c.preferences==='boolean';
+    var valid=c&&c.version===2&&typeof c.updatedAt==='string'&&typeof c.preferences==='boolean'&&typeof c.marketing==='boolean';
     if(valid){d.setAttribute('data-cookie-choice','saved');}
     var t=valid&&c.preferences===true?localStorage.getItem('woy-theme'):null;
     if(t!=='light'&&t!=='dark'){t=null;}
@@ -80,6 +81,7 @@ export default async function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <CookieConsent />
+        <MetaPixel nonce={nonce} />
 
         <StructuredData id="site-structured-data" nodes={siteEntityGraph()} />
 
